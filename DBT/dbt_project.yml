@@ -1,0 +1,24 @@
+name: enterprise_ai_productivity
+version: '1.0.0'
+config-version: 2
+
+profile: enterprise_ai_productivity
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  minimum_cohort_size: 10
+
+models:
+  enterprise_ai_productivity:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+      +file_format: delta

@@ -1,0 +1,72 @@
+version: 2
+
+sources:
+  - name: gold
+    database: ai_productivity
+    schema: gold
+    description: Validated Gold dimensional model.
+
+    tables:
+
+      - name: dim_date
+        columns:
+          - name: date_key
+            data_tests:
+              - unique
+              - not_null
+
+      - name: dim_department
+        columns:
+          - name: department_key
+            data_tests:
+              - unique
+              - not_null
+
+      - name: dim_employee
+        columns:
+          - name: employee_key
+            data_tests:
+              - unique
+              - not_null
+
+      - name: dim_ai_tool
+        columns:
+          - name: tool_key
+            data_tests:
+              - unique
+              - not_null
+
+      - name: dim_license
+        columns:
+          - name: license_key
+            data_tests:
+              - unique
+              - not_null
+
+      - name: fact_ai_usage
+        columns:
+          - name: event_id
+            data_tests:
+              - unique
+              - not_null
+
+      - name: fact_ai_billing
+        columns:
+          - name: invoice_id
+            data_tests:
+              - unique
+              - not_null
+
+      - name: fact_productivity
+        columns:
+          - name: feedback_id
+            data_tests:
+              - unique
+              - not_null
+
+      - name: fact_business_outcomes
+        columns:
+          - name: outcome_id
+            data_tests:
+              - unique
+              - not_null

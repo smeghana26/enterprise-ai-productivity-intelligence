@@ -1,0 +1,85 @@
+version: 2
+
+models:
+
+  - name: stg_ai_usage
+    description: Standardized AI usage events.
+    columns:
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: employee_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_employees')
+                field: employee_key
+
+      - name: license_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_licenses')
+                field: license_key
+
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['success', 'failed']
+
+  - name: stg_employees
+    columns:
+      - name: employee_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_licenses
+    columns:
+      - name: license_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_billing
+    columns:
+      - name: invoice_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: currency
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['USD']
+
+  - name: stg_productivity
+    columns:
+      - name: feedback_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_ai_usage')
+                field: event_id
+
+  - name: stg_business_outcomes
+    columns:
+      - name: outcome_id
+        data_tests:
+          - unique
+          - not_null

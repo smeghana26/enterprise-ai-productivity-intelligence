@@ -1,0 +1,56 @@
+version: 2
+
+models:
+
+  - name: mart_ai_adoption_monthly
+    description: >
+      Monthly adoption by department using eligible
+      active employees as the denominator.
+    columns:
+      - name: month_start
+        data_tests:
+          - not_null
+
+      - name: department_key
+        data_tests:
+          - not_null
+
+  - name: mart_tool_engagement_monthly
+    description: >
+      Monthly tool usage, success rate and engagement.
+
+  - name: mart_license_utilization_monthly
+    description: >
+      Monthly assigned, used and unused license counts
+      with estimated unused license cost.
+
+  - name: mart_ai_cost_monthly
+    description: >
+      Monthly synthetic AI subscription expenditure.
+
+  - name: mart_productivity_monthly
+    description: >
+      Estimated productivity value from validated
+      synthetic feedback. Negative savings are retained.
+
+  - name: mart_ai_roi_monthly
+    description: >
+      Partial-evidence modeled ROI based on sampled
+      validated feedback and total subscription cost.
+      Not actual realized financial savings.
+
+  - name: mart_business_outcomes_monthly
+    description: >
+      Independent synthetic workflow measurements.
+      Not included in modeled productivity value.
+
+  - name: mart_executive_summary_monthly
+    description: >
+      Enterprise monthly executive KPIs calculated
+      without fact-to-fact join fan-out.
+
+    columns:
+      - name: month_start
+        data_tests:
+          - unique
+          - not_null
